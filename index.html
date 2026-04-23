@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alex C. 的個人作品集：STEM 專題、成就與互動小遊戲。" />
+  <title>Alex C. | 科技探險家 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" id="siteNav" aria-label="主導覽">
+      <div class="container nav-inner">
+        <a href="#home" class="brand">Alex C.</a>
+        <button
+          id="navToggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          Menu
+        </button>
+        <div id="navLinks" class="nav-links">
+          <a href="#about">關於我</a>
+          <a href="#achievements">成就</a>
+          <a href="#projects">專題</a>
+          <a href="#activities">活動</a>
+          <a href="#skills">技能</a>
+          <a href="#contact">聯絡</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="container">
+        <span class="hero-tag">代號：科技探險家</span>
+        <h1>Alex C.</h1>
+        <p class="hero-subtitle">
+          「好奇」建設者。STEM愛好者，致力於用代碼解決生活小事。
+        </p>
+        <p>
+          我是中五學生，喜歡把科學想法變成能運作的小作品。每次除錯、優化和測試，
+          都讓我更相信：科技可以很貼地、很有溫度。
+        </p>
+        <div class="hero-cta-wrap">
+          <a href="#projects" class="btn btn-primary">看我的專題</a>
+          <a href="#activities" class="btn btn-secondary">先玩遊戲</a>
+        </div>
+        <div class="float-chip" id="heroTypeText">Building with curiosity...</div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>關於我</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>學習方向</h3>
+            <p>
+              我專注於 STEM 與創客實作，喜歡把 Python、Arduino 和介面設計結合，
+              嘗試解決日常小問題。
+            </p>
+          </article>
+          <article class="card">
+            <h3>我的信念</h3>
+            <p>
+              寫程式不只是為了完成作業，而是把「如果可以更好」變成真實可用的成果。
+              我希望持續做出有幫助、可擴展的小系統。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2>我的成就</h2>
+        <div id="achievementsList" class="grid grid-3">
+          <article class="card achievement-item">
+            <span class="badge">Top Award</span>
+            <h3>2025 全港中學生科學比賽</h3>
+            <p>第一名</p>
+          </article>
+          <article class="card achievement-item">
+            <span class="badge">Leadership</span>
+            <h3>程式設計社</h3>
+            <p>社長</p>
+          </article>
+          <article class="card achievement-item">
+            <span class="badge">Robotics</span>
+            <h3>地區機器人競賽</h3>
+            <p>優異獎</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>專題作品</h2>
+        <div id="projectsList" class="grid grid-2">
+          <article class="card project-card">
+            <h3>智能節能燈控制系統</h3>
+            <p>使用 Arduino + Python 偵測環境變化，自動調整照明，減少能源浪費。</p>
+            <p><strong>技術：</strong>Arduino、Python、感測器整合</p>
+          </article>
+
+          <article class="card project-card">
+            <h3>個人任務管理 App UI 設計</h3>
+            <p>用 Figma 設計清晰易用的任務流程，重點優化學生每日待辦的可讀性。</p>
+            <p><strong>技術：</strong>Figma、資訊架構、介面視覺</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities" class="section">
+      <div class="container">
+        <h2>互動挑戰：避開 Bug 大作戰</h2>
+        <p>
+          你是開發者方塊，請躲避從天而降的紅色 Bug。支援鍵盤 WASD 與手機左右按鈕。
+        </p>
+        <div class="games-grid">
+          <div class="game-shell">
+            <div class="game-hud">
+              <span>分數：<strong id="gameScore" class="game-score">0</strong></span>
+              <button id="restartGameBtn" class="btn btn-secondary" type="button">重新開始</button>
+            </div>
+
+            <canvas
+              id="gameCanvas"
+              width="400"
+              height="500"
+              aria-label="避開 Bug 大作戰遊戲畫布"
+            ></canvas>
+
+            <div class="mobile-controls" aria-label="手機控制按鈕">
+              <button id="moveLeftBtn" class="control-btn" type="button">⬅ 左移</button>
+              <button id="moveRightBtn" class="control-btn" type="button">右移 ➡</button>
+            </div>
+
+            <p id="gameStatus" aria-live="polite">準備好就開始閃避吧！</p>
+          </div>
+
+          <div class="game-shell">
+            <h3>賽道衝刺：避開障礙</h3>
+            <p>左右切線閃避路障，速度會越來越快。桌面用 A/D 或方向鍵，手機用左右鍵。</p>
+            <div class="game-hud">
+              <span>里程：<strong id="carGameScore" class="game-score">0</strong></span>
+              <button id="carRestartBtn" class="btn btn-secondary" type="button">重新開始</button>
+            </div>
+
+            <canvas
+              id="carGameCanvas"
+              width="400"
+              height="500"
+              aria-label="開車遊戲畫布"
+            ></canvas>
+
+            <div class="mobile-controls" aria-label="開車遊戲手機控制按鈕">
+              <button id="carLeftBtn" class="control-btn" type="button">⬅ 左轉</button>
+              <button id="carRightBtn" class="control-btn" type="button">右轉 ➡</button>
+            </div>
+
+            <p id="carGameStatus" aria-live="polite">抓緊方向盤，準備出發！</p>
+          </div>
+
+          <div class="game-shell">
+            <h3>經典貪吃蛇</h3>
+            <p>吃光點加分、避免撞牆或撞到自己。桌面用 WASD / 方向鍵，手機可用方向按鈕。</p>
+            <div class="game-hud">
+              <span>分數：<strong id="snakeScore" class="game-score">0</strong></span>
+              <button id="snakeRestartBtn" class="btn btn-secondary" type="button">重新開始</button>
+            </div>
+
+            <canvas
+              id="snakeCanvas"
+              width="400"
+              height="400"
+              aria-label="貪吃蛇遊戲畫布"
+            ></canvas>
+
+            <div class="mobile-controls mobile-controls-4" aria-label="貪吃蛇手機控制按鈕">
+              <button id="snakeUpBtn" class="control-btn" type="button">⬆ 上</button>
+              <button id="snakeLeftBtn" class="control-btn" type="button">⬅ 左</button>
+              <button id="snakeRightBtn" class="control-btn" type="button">右 ➡</button>
+              <button id="snakeDownBtn" class="control-btn" type="button">⬇ 下</button>
+            </div>
+
+            <p id="snakeStatus" aria-live="polite">小心轉向，準備開吃！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>技能工具箱</h2>
+        <div id="skillsList" class="grid grid-3">
+          <article class="card"><h3>Python</h3><p>邏輯開發與自動化</p></article>
+          <article class="card"><h3>Figma</h3><p>介面原型與流程設計</p></article>
+          <article class="card"><h3>Arduino</h3><p>硬體互動與感測實作</p></article>
+          <article class="card"><h3>Canva</h3><p>快速視覺內容整理</p></article>
+          <article class="card"><h3>Photoshop</h3><p>素材修整與影像優化</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>一起交流</h2>
+        <p>
+          如果你也對 STEM 專題、創客實作或學生合作有興趣，歡迎聯絡我：
+          <a href="mailto:hello@alex-portfolio.dev">hello@alex-portfolio.dev</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <p>© 2026 Alex C. - Built with curiosity and code.</p>
+    </div>
+  </footer>
+
+  <script src="nav.js" defer></script>
+  <script src="hero.js" defer></script>
+  <script src="about.js" defer></script>
+  <script src="achievements.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="activities.js" defer></script>
+  <script src="skills.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="car-game.js" defer></script>
+  <script src="snake-game.js" defer></script>
+  <script src="snow.js" defer></script>
+</body>
+</html>
